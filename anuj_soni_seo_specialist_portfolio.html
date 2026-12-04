@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anuj Soni — SEO Specialist | Content SEO &amp; WordPress</title>
+    <meta name="description" content="SEO Specialist portfolio of Anuj Soni — Content SEO, On-Page SEO, and WordPress Website Design & Management backed by 16 months of verified Google Search Console data from StarsCraze.com.">
+
+    <!-- Google Fonts: Playfair Display (True-Italic Editorial Serif), Montserrat (True-Italic Wide Sans), Manrope (UI Headings), Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Montserrat:ital,wght@1,700;1,800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['Montserrat', 'Manrope', 'system-ui', 'sans-serif'],
+                        heading: ['Manrope', 'system-ui', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* ==================== DESIGN SYSTEM TOKENS ==================== */
+        :root {
+            --bg-page: #F7F6F2;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #E9EFF3;
+            --bg-pill: #E6F4F3;
+            --border-color: rgba(20, 38, 61, 0.10);
+            --ink-primary: #14263D;
+            --ink-muted: #64748B;
+            --accent: #168B84;
+            --accent-hover: #12736D;
+            --accent-tint: #DDF1EF;
+            --dark-band: #0E1724;
+            --dark-card: #162234;
+            --dark-input: #152031;
+            --dark-border: rgba(255, 255, 255, 0.09);
+            --dark-ink: #F1F5F9;
+            --dark-muted: #94A3B8;
+            --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html.dark {
+            --bg-page: #0E1724;
+            --bg-surface: #162234;
+            --bg-subtle: #1C2B41;
+            --bg-pill: #153139;
+            --border-color: rgba(241, 245, 249, 0.10);
+            --ink-primary: #F1F5F9;
+            --ink-muted: #94A3B8;
+            --accent: #2DD4BF;
+            --accent-hover: #14B8A6;
+            --accent-tint: #1B4249;
+            --dark-band: #09101A;
+            --dark-card: #121D2D;
+            --dark-input: #0E1724;
+            --dark-border: rgba(255, 255, 255, 0.08);
+            --dark-ink: #F1F5F9;
+            --dark-muted: #94A3B8;
+        }
+
+        /* Accessibility Modes */
+        html.a11y-large-text { font-size: 112.5%; }
+        html.a11y-high-contrast {
+            --border-color: rgba(20, 38, 61, 0.45);
+            --ink-muted: #1E293B;
+        }
+        html.dark.a11y-high-contrast {
+            --border-color: rgba(241, 245, 249, 0.45);
+            --ink-muted: #E2E8F0;
+        }
+
+        /* Base Styles */
+        body {
+            background-color: var(--bg-page);
+            color: var(--ink-primary);
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: clip;
+            transition: background-color 0.35s var(--ease-silky), color 0.35s var(--ease-silky);
+        }
+
+        .surface-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.35s var(--ease-silky), border-color 0.35s var(--ease-silky), transform 0.4s var(--ease-silky), box-shadow 0.4s var(--ease-silky);
+        }
+
+        .text-ink { color: var(--ink-primary); }
+        .text-muted { color: var(--ink-muted); }
+        .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); }
+        .bg-pill { background-color: var(--bg-pill); }
+        .border-token { border-color: var(--border-color); }
+
+        /* Ultra-Thin Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), #2DD4BF);
+            z-index: 60;
+            transition: width 0.08s linear;
+            pointer-events: none;
+        }
+
+        /* Editorial Display Typography */
+        .slanted-sans {
+            font-family: 'Montserrat', 'Manrope', sans-serif;
+            font-style: italic;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* Animated Hand-Drawn SVG Oval */
+        .circled-word {
+            position: relative;
+            display: inline-block;
+            padding: 0.04em 0.34em 0.06em 0.28em;
+            margin: 0 0.14em;
+            white-space: nowrap;
+        }
+        .circled-word svg {
+            position: absolute;
+            left: -4%;
+            top: -12%;
+            width: 108%;
+            height: 128%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: visible;
+        }
+        .circled-word path {
+            stroke: var(--accent);
+            stroke-width: 2.2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-dasharray: 420;
+            stroke-dashoffset: 420;
+            animation: drawCircle 1.2s var(--ease-silky) 0.35s forwards;
+        }
+        @keyframes drawCircle {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Signature Arch-Framed Portrait with Offset Teal Shadow */
+        .arch-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 315px;
+            margin: 0 auto;
+        }
+        .arch-shadow {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            right: -14px;
+            bottom: -14px;
+            background-color: var(--accent-tint);
+            border-radius: 999px 999px 0 0;
+            z-index: 0;
+            transition: transform 0.5s var(--ease-silky), background-color 0.35s var(--ease-silky);
+        }
+        .arch-wrap:hover .arch-shadow {
+            transform: translate(3px, 3px);
+        }
+        .arch-frame {
+            position: relative;
+            z-index: 1;
+            border-radius: 999px 999px 0 0;
+            overflow: hidden;
+            aspect-ratio: 4 / 4.75;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Starburst Hover & Continuous Spin */
+        .starburst-hover {
+            transition: transform 0.65s var(--ease-silky);
+        }
+        .group:hover .starburst-hover {
+            transform: rotate(90deg);
+        }
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: slowSpin 18s linear infinite;
+            transition: animation-duration 0.3s ease;
+        }
+        .say-hi-ring:hover .spin-slow {
+            animation-duration: 6s;
+        }
+
+        /* Seamless GPU-Accelerated Marquee & Counter-Tilted Ribbons */
+        .marquee-outer {
+            overflow: hidden;
+            width: 100%;
+            user-select: none;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: marqueeLeft 32s linear infinite;
+        }
+        .marquee-track-reverse {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: marqueeRight 36s linear infinite;
+        }
+        .marquee-outer:hover .marquee-track,
+        .marquee-outer:hover .marquee-track-reverse {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeLeft {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @keyframes marqueeRight {
+            0% { transform: translate3d(-50%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+        .ribbon-top { transform: rotate(-1.8deg) scale(1.04); }
+        .ribbon-bottom { transform: rotate(1.4deg) scale(1.04); }
+
+        /* Smooth Sticky Stacking Card Deck */
+        .sticky-deck-card {
+            position: sticky;
+            will-change: transform;
+        }
+        .sticky-card-1 { top: 82px; z-index: 10; }
+        .sticky-card-2 { top: 102px; z-index: 20; }
+        .sticky-card-3 { top: 122px; z-index: 30; }
+
+        /* GPU-Accelerated Scroll Reveals */
+        .reveal {
+            opacity: 0;
+            transform: translate3d(0, 18px, 0);
+            transition: opacity 0.7s var(--ease-silky), transform 0.7s var(--ease-silky);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* Staggered Chat Bubbles */
+        .chat-bubble {
+            opacity: 0;
+            transform: translate3d(0, 12px, 0);
+            transition: opacity 0.55s var(--ease-silky), transform 0.55s var(--ease-silky);
+        }
+        .chat-bubble.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* Modal Silky Entrance */
+        .modal-backdrop {
+            background-color: rgba(14, 23, 36, 0.74);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s var(--ease-silky);
+        }
+        .modal-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: translate3d(0, 16px, 0) scale(0.98);
+            transition: transform 0.35s var(--ease-silky);
+        }
+        .modal-backdrop.is-open .modal-panel {
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        /* Reduced Motion Support */
+        html.a11y-reduced-motion *,
+        html.a11y-reduced-motion *::before,
+        html.a11y-reduced-motion *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html.a11y-reduced-motion .marquee-track,
+        html.a11y-reduced-motion .marquee-track-reverse,
+        html.a11y-reduced-motion .spin-slow { animation: none !important; }
+        html.a11y-reduced-motion .reveal,
+        html.a11y-reduced-motion .chat-bubble { opacity: 1 !important; transform: none !important; }
+        html.a11y-reduced-motion .circled-word path { stroke-dashoffset: 0 !important; }
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track, .marquee-track-reverse, .spin-slow { animation: none !important; }
+            .reveal, .chat-bubble { opacity: 1 !important; transform: none !important; }
+            .circled-word path { stroke-dashoffset: 0 !important; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Ultra-Thin 2px Teal Scroll Progress Indicator -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ==================== 1. STICKY TOP NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 border-b border-token backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent);">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Editorial Wordmark -->
+            <a href="#top" class="group inline-flex items-center gap-3 focus:outline-none whitespace-nowrap">
+                <span class="font-serif italic font-medium text-2xl sm:text-[26px] leading-none text-ink pr-0.5">Anuj</span>
+                <span class="font-heading font-extrabold text-xs sm:text-[13px] tracking-[0.18em] uppercase text-ink">SONI</span>
+                <svg class="w-4 h-4 text-accent starburst-hover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="12" y1="2" x2="12" y2="22"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                    <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+                </svg>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-[11px] font-heading font-bold tracking-[0.12em] uppercase text-muted" aria-label="Primary Navigation">
+                <a href="#services" class="whitespace-nowrap hover:text-accent transition-colors">What I Do</a>
+                <a href="#work" class="whitespace-nowrap hover:text-accent transition-colors">Selected Work</a>
+                <a href="#numbers" class="whitespace-nowrap hover:text-accent transition-colors">Numbers</a>
+                <a href="#capabilities" class="whitespace-nowrap hover:text-accent transition-colors">Capabilities</a>
+                <a href="#contact" class="whitespace-nowrap hover:text-accent transition-colors">Say Hi</a>
+            </nav>
+
+            <!-- Light/Dark Theme Toggle -->
+            <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full border border-token flex items-center justify-center text-ink hover:border-[var(--accent)] hover:text-accent transition-colors" style="background-color: var(--bg-surface);">
+                <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                </svg>
+                <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section class="py-12 sm:py-16 lg:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+                    <!-- Left Column -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-[1.5px] bg-accent inline-block"></span>
+                            <span class="font-heading text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-accent">
+                                SEO SPECIALIST &amp; WORDPRESS DESIGNER
+                            </span>
+                        </div>
+
+                        <h1 class="leading-none select-none">
+                            <span class="block font-serif italic font-medium text-6xl sm:text-7xl lg:text-[88px] leading-[1.02] text-ink tracking-tight">Anuj</span>
+                            <span class="block slanted-sans text-4xl sm:text-5xl lg:text-[58px] leading-[1.05] text-accent pl-14 sm:pl-24 mt-1.5 sm:mt-2">SONI</span>
+                        </h1>
+
+                        <p class="font-serif text-2xl sm:text-[31px] leading-[1.38] text-ink max-w-xl">
+                            I <em class="italic text-accent">research</em> intent, <em class="italic text-accent">build</em> WordPress sites, and (carefully) <span class="circled-word italic text-accent"><span class="relative z-10">optimize</span><svg viewBox="0 0 160 56" preserveAspectRatio="none" fill="none" aria-hidden="true"><path stroke="#168B84" fill="none" d="M14,29 C10,11 48,4 86,6 C124,8 152,18 148,33 C144,48 100,53 58,50 C20,47 4,38 18,21" /></svg></span> pages so search actually works.
+                        </p>
+
+                        <p class="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+                            I come from a Computer Science background with a practical interest in website design, content creation, and search engine optimization. I designed the WordPress theme and website layout for StarsCraze.com and have independently managed its content, SEO strategy, and ongoing optimization.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                            <a href="#contact" class="group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-accent hover:bg-[var(--accent-hover)] text-white font-heading text-xs font-bold tracking-[0.12em] uppercase whitespace-nowrap transition-all shadow-sm hover:-translate-y-0.5">
+                                <span>Work With Me</span>
+                                <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-sm group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
+                            </a>
+                            <a href="#work" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-token text-ink font-heading text-xs font-bold tracking-[0.12em] uppercase hover:border-[var(--accent)] hover:text-accent transition-all hover:-translate-y-0.5" style="background-color: var(--bg-surface);">
+                                <span>View Case Study</span>
+                                <span aria-hidden="true">&darr;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Arch-Framed Portrait -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end pt-2 lg:pt-0">
+                        <div class="arch-wrap">
+                            <div class="arch-shadow" aria-hidden="true"></div>
+                            <div class="arch-frame">
+                                <img id="hero-portrait" src="profile.jpg" alt="Portrait of Anuj Soni, SEO Specialist" class="w-full h-full object-cover object-center" onerror="this.classList.add('hidden'); document.getElementById('portrait-fallback').classList.remove('hidden');">
+                                <div id="portrait-fallback" class="hidden w-full h-full flex flex-col items-center justify-center text-center p-6">
+                                    <div class="w-24 h-24 rounded-full flex items-center justify-center font-serif italic text-4xl text-white mb-4 shadow-sm" style="background-color: #14263D;">AS</div>
+                                    <p class="font-heading font-bold text-xs tracking-[0.16em] uppercase text-ink whitespace-nowrap">Anuj Soni</p>
+                                    <p class="text-xs text-muted mt-2.5 max-w-[210px] leading-relaxed">
+                                        Drop <code class="px-1.5 py-0.5 rounded bg-white/80 text-[#14263D] font-mono text-[11px]">profile.jpg</code> in repo
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. AREAS OF FOCUS STRIP ==================== -->
+        <section class="py-8 reveal">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="flex items-center gap-4 mb-5">
+                    <span class="font-heading text-[11px] font-bold tracking-[0.16em] uppercase text-muted whitespace-nowrap">AREAS OF FOCUS</span>
+                    <span class="h-[1px] flex-1" style="background-color: var(--border-color);"></span>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pill border border-token font-heading text-xs font-bold tracking-[0.08em] uppercase text-ink">
+                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+                        WordPress &amp; Tech
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pill border border-token font-heading text-xs font-bold tracking-[0.08em] uppercase text-ink">
+                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                        Entertainment &amp; Celebrity
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pill border border-token font-heading text-xs font-bold tracking-[0.08em] uppercase text-ink">
+                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+                        Organic Search &amp; SEO
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pill border border-token font-heading text-xs font-bold tracking-[0.08em] uppercase text-ink">
+                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        Content Strategy
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pill border border-token font-heading text-xs font-bold tracking-[0.08em] uppercase text-ink">
+                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+                        Social &amp; Creative
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. WHAT I DO SECTION ==================== -->
+        <section id="services" class="py-12 sm:py-16 reveal">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="flex items-center gap-4 mb-10">
+                    <span class="font-heading text-[11px] font-bold tracking-[0.16em] uppercase text-muted whitespace-nowrap">WHAT I DO</span>
+                    <span class="h-[1px] flex-1" style="background-color: var(--border-color);"></span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+                    <div class="space-y-3">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+                        </svg>
+                        <h3 class="font-heading font-extrabold text-xs sm:text-sm tracking-[0.12em] uppercase text-ink">SEO CONTENT STRATEGY</h3>
+                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                            Keyword research, search intent analysis, competitor research, and content gap planning built around real queries.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586"/>
+                        </svg>
+                        <h3 class="font-heading font-extrabold text-xs sm:text-sm tracking-[0.12em] uppercase text-ink">ON-PAGE SEO</h3>
+                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                            Title tags, meta descriptions, heading structure, internal linking, image optimization, and E-E-A-T-conscious refinement.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M3 10h18M9 10v10"/>
+                        </svg>
+                        <h3 class="font-heading font-extrabold text-xs sm:text-sm tracking-[0.12em] uppercase text-ink">WORDPRESS DESIGN &amp; SPEED</h3>
+                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                            Theme design from scratch, clean site architecture, caching, image compression, and ongoing website maintenance.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 15l4-4 3 3 5-7"/>
+                        </svg>
+                        <h3 class="font-heading font-extrabold text-xs sm:text-sm tracking-[0.12em] uppercase text-ink">SEARCH DATA ANALYSIS</h3>
+                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                            Monitoring Google Search Console to spot Page 1 opportunities, CTR gaps, and practical content priorities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. FULL-WIDTH DARK SCROLLING MARQUEE BAND ==================== -->
+        <div class="py-4 my-6 marquee-outer" style="background-color: var(--dark-band); color: var(--dark-ink);" aria-hidden="true">
+            <div class="marquee-track font-heading text-xs sm:text-sm font-bold tracking-[0.16em] uppercase">
+                <div class="flex items-center gap-8 pr-8">
+                    <span>Keyword Research</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>On-Page SEO</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>Content Strategy</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>WordPress Design</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>Search Console Audits</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>Competitor Gap Analysis</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>E-E-A-T Content</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>Page Speed Optimization</span><span class="text-[#2DD4BF]">&#10035;</span>
+                </div>
+                <div class="flex items-center gap-8 pr-8">
+                    <span>Keyword Research</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>On-Page SEO</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>Content Strategy</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>WordPress Design</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>Search Console Audits</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>Competitor Gap Analysis</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>E-E-A-T Content</span><span class="text-[#2DD4BF]">&#10035;</span>
+                    <span>Page Speed Optimization</span><span class="text-[#2DD4BF]">&#10035;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 6. SELECTED WORK — SMOOTH STICKY STACKING DECK ==================== -->
+        <section id="work" class="py-14 sm:py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="mb-12 reveal">
+                    <h2 class="leading-none">
+                        <span class="block font-serif italic font-medium text-5xl sm:text-6xl leading-[1.04] text-ink">Selected</span>
+                        <span class="block slanted-sans text-3xl sm:text-4xl text-accent pl-10 sm:pl-14 mt-1">WORK</span>
+                    </h2>
+                    <p class="mt-4 text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+                        One live website built from scratch, backed by 16 months of verified Google Search Console data.
+                    </p>
+                </div>
+
+                <!-- Sticky Stacking Card Deck -->
+                <div class="space-y-10 sm:space-y-14 pb-8">
+
+                    <!-- CARD 1: StarsCraze.com -->
+                    <article class="sticky-deck-card sticky-card-1 surface-card rounded-2xl overflow-hidden shadow-md relative">
+                        <!-- Subtle Bottom-Right Watermark -->
+                        <span class="pointer-events-none select-none absolute -bottom-4 right-4 font-serif italic text-[120px] leading-none opacity-[0.04] text-ink" aria-hidden="true">SC</span>
+
+                        <!-- Visual Preview: Mini Browser Mockup + Live Mini Sparkline -->
+                        <div class="p-4 sm:p-6 border-b border-token" style="background-color: var(--bg-subtle);">
+                            <div class="rounded-xl overflow-hidden border border-token" style="background-color: var(--bg-surface);">
+                                <div class="px-4 py-2 border-b border-token flex items-center justify-between text-[11px] text-muted">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                        <span class="ml-2 font-mono text-[11px] text-ink">starscraze.com</span>
+                                    </div>
+                                    <span class="font-heading font-bold text-[10px] uppercase tracking-wider text-accent">Jul 2025 &ndash; Nov 2026</span>
+                                </div>
+                                <div class="p-4">
+                                    <div class="grid grid-cols-4 gap-2 mb-3 text-center">
+                                        <div class="rounded-lg py-1.5 px-2 bg-pill"><p class="font-heading font-extrabold text-xs sm:text-sm text-ink">702K</p><p class="text-[10px] text-muted">Impr.</p></div>
+                                        <div class="rounded-lg py-1.5 px-2 bg-pill"><p class="font-heading font-extrabold text-xs sm:text-sm text-accent">11.9K</p><p class="text-[10px] text-muted">Clicks</p></div>
+                                        <div class="rounded-lg py-1.5 px-2 bg-pill"><p class="font-heading font-extrabold text-xs sm:text-sm text-ink">1.7%</p><p class="text-[10px] text-muted">CTR</p></div>
+                                        <div class="rounded-lg py-1.5 px-2 bg-pill"><p class="font-heading font-extrabold text-xs sm:text-sm text-accent">10.5</p><p class="text-[10px] text-muted">Avg. Pos</p></div>
+                                    </div>
+                                    <svg id="mini-sparkline" viewBox="0 0 600 68" class="w-full h-14 block" role="img" aria-label="16-month organic clicks sparkline for StarsCraze.com"></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8 space-y-5 relative z-10">
+                            <p class="font-heading text-[11px] font-bold tracking-[0.16em] uppercase text-muted">
+                                WORDPRESS THEME DESIGN &middot; CONTENT SEO &middot; ON-PAGE SEO &middot; GSC ANALYTICS
+                            </p>
+
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-11 h-11 rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-white shrink-0" style="background-color: #14263D;">SC</span>
+                                <h3 class="font-serif text-3xl sm:text-4xl text-ink leading-none">StarsCraze.com</h3>
+                            </div>
+
+                            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+                                Entertainment &amp; celebrity website built independently from scratch on WordPress&mdash;covering theme design, keyword research, E-E-A-T-conscious content, and Search Console optimization.
+                            </p>
+
+                            <div class="flex flex-wrap gap-7 sm:gap-12 pt-1">
+                                <div>
+                                    <p class="font-serif text-4xl sm:text-[42px] leading-none text-ink">702K</p>
+                                    <p class="text-xs text-muted mt-1">Search impressions (16 mo.)</p>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-4xl sm:text-[42px] leading-none text-ink">11.9K</p>
+                                    <p class="text-xs text-muted mt-1">Organic clicks</p>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-4xl sm:text-[42px] leading-none text-accent">10.5</p>
+                                    <p class="text-xs text-muted mt-1">Avg. position*</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap items-center gap-6">
+                                <button type="button" data-open-modal="modal-case-study" class="group inline-flex items-center gap-2 font-heading text-xs font-extrabold tracking-[0.14em] uppercase text-accent hover:text-ink transition-colors">
+                                    <span>Read The Case Study</span>
+                                    <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span>
+                                </button>
+                                <a href="https://www.starscraze.com/" target="_blank" rel="noopener noreferrer" class="font-heading text-xs font-bold tracking-[0.12em] uppercase text-muted hover:text-ink transition-colors">
+                                    Visit Live Site &#8599;
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CARD 2: Search Console Rankings -->
+                    <article class="sticky-deck-card sticky-card-2 surface-card rounded-2xl overflow-hidden shadow-md relative">
+                        <span class="pointer-events-none select-none absolute -bottom-4 right-4 font-serif italic text-[120px] leading-none opacity-[0.04] text-ink" aria-hidden="true">#1</span>
+
+                        <!-- Visual Preview: Mini Ranking Board -->
+                        <div class="p-4 sm:p-6 border-b border-token" style="background-color: var(--bg-subtle);">
+                            <div class="rounded-xl overflow-hidden border border-token" style="background-color: var(--bg-surface);">
+                                <div class="px-4 py-2 flex items-center justify-between text-[11px] font-heading font-bold tracking-[0.12em] uppercase text-white" style="background-color: #14263D;">
+                                    <span>Top 3 Verified Queries</span>
+                                    <span>Avg. Position</span>
+                                </div>
+                                <div class="divide-y divide-[var(--border-color)] text-sm">
+                                    <div class="px-4 py-2.5 flex items-center justify-between gap-4">
+                                        <div><p class="font-medium text-ink">rahesha sehgal husband</p><p class="text-xs text-muted">6.69% CTR &middot; 141 clicks &middot; 2,109 impr.</p></div>
+                                        <span class="px-2.5 py-1 rounded-full bg-pill text-accent font-heading font-extrabold text-xs tabular-nums">#1.39</span>
+                                    </div>
+                                    <div class="px-4 py-2.5 flex items-center justify-between gap-4">
+                                        <div><p class="font-medium text-ink">medha yadav jist husband</p><p class="text-xs text-muted">10.28% CTR &middot; 186 clicks &middot; 1,810 impr.</p></div>
+                                        <span class="px-2.5 py-1 rounded-full bg-pill text-accent font-heading font-extrabold text-xs tabular-nums">#1.47</span>
+                                    </div>
+                                    <div class="px-4 py-2.5 flex items-center justify-between gap-4">
+                                        <div><p class="font-medium text-ink">shashi tushar sharma husband name</p><p class="text-xs text-muted">6.79% CTR &middot; 125 clicks &middot; 1,841 impr.</p></div>
+                                        <span class="px-2.5 py-1 rounded-full bg-pill text-accent font-heading font-extrabold text-xs tabular-nums">#2.30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8 space-y-5 relative z-10">
+                            <p class="font-heading text-[11px] font-bold tracking-[0.16em] uppercase text-muted">
+                                KEYWORD RESEARCH &middot; SEARCH INTENT &middot; PAGE 1 RANKINGS
+                            </p>
+
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-11 h-11 rounded-xl bg-accent flex items-center justify-center text-white shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4"/></svg>
+                                </span>
+                                <h3 class="font-serif text-3xl sm:text-4xl text-ink leading-none">Verified Ranking Proof</h3>
+                            </div>
+
+                            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+                                Selected high-ranking search queries and top-performing biography pages from the 16-month Google Search Console export&mdash;demonstrating strong intent alignment and Page 1 visibility.
+                            </p>
+
+                            <div class="flex flex-wrap gap-8 sm:gap-12 pt-1">
+                                <div>
+                                    <p class="font-serif text-4xl sm:text-[42px] leading-none text-ink">1.39</p>
+                                    <p class="text-xs text-muted mt-1">Best query avg. position</p>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-4xl sm:text-[42px] leading-none text-ink">5,501</p>
+                                    <p class="text-xs text-muted mt-1">Clicks from Top 5 pages (46.4% of total)</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="button" data-open-modal="modal-rankings" class="group inline-flex items-center gap-2 font-heading text-xs font-extrabold tracking-[0.14em] uppercase text-accent hover:text-ink transition-colors">
+                                    <span>Inspect Ranking Tables</span>
+                                    <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CARD 3: What I Learned From the Data -->
+                    <article class="sticky-deck-card sticky-card-3 surface-card rounded-2xl overflow-hidden shadow-md relative">
+                        <span class="pointer-events-none select-none absolute -bottom-4 right-4 font-serif italic text-[120px] leading-none opacity-[0.04] text-ink" aria-hidden="true">03</span>
+
+                        <!-- Visual Preview: Two-Bar Diagnostic Card -->
+                        <div class="p-4 sm:p-6 border-b border-token" style="background-color: var(--bg-subtle);">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="rounded-xl p-4 border border-token space-y-2.5" style="background-color: var(--bg-surface);">
+                                    <p class="font-heading text-[10px] font-bold tracking-[0.14em] uppercase text-accent">Device Position Split</p>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-ink">Mobile (10,090 clicks)</span><span class="font-heading font-bold text-accent">5.87</span></div>
+                                        <div class="h-2 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);"><div class="h-full rounded-full bg-accent" style="width: 82%;"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-ink">Desktop (1,536 clicks)</span><span class="font-heading font-bold text-muted">24.24</span></div>
+                                        <div class="h-2 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);"><div class="h-full rounded-full bg-slate-400" style="width: 24%;"></div></div>
+                                    </div>
+                                </div>
+
+                                <div class="rounded-xl p-4 border border-token flex flex-col justify-center" style="background-color: var(--bg-surface);">
+                                    <p class="font-heading text-[10px] font-bold tracking-[0.14em] uppercase text-accent mb-1.5">High-Impression CTR Gap</p>
+                                    <p class="font-mono text-xs text-ink break-all">/dalai-mulchandani/</p>
+                                    <p class="text-xs text-muted mt-1">41,175 impressions &middot; 0.29% CTR &middot; Avg. Pos 4.87</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8 space-y-5 relative z-10">
+                            <p class="font-heading text-[11px] font-bold tracking-[0.16em] uppercase text-muted">
+                                DATA ANALYSIS &middot; CTR OPTIMIZATION &middot; FUTURE ROADMAP
+                            </p>
+
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-11 h-11 rounded-xl flex items-center justify-center text-white shrink-0" style="background-color: #14263D;">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                </span>
+                                <h3 class="font-serif text-3xl sm:text-4xl text-ink leading-none">Audit &amp; Improvement Roadmap</h3>
+                            </div>
+
+                            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+                                Honest diagnostic analysis of the 16-month Search Console dataset&mdash;clearly separating completed SEO activities from planned next-stage optimization priorities.
+                            </p>
+
+                            <div class="flex flex-wrap gap-8 sm:gap-12 pt-1">
+                                <div>
+                                    <p class="font-serif text-4xl sm:text-[42px] leading-none text-ink">5.87</p>
+                                    <p class="text-xs text-muted mt-1">Mobile avg. position</p>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-4xl sm:text-[42px] leading-none text-ink">41.2K</p>
+                                    <p class="text-xs text-muted mt-1">Top low-CTR page impressions</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="button" data-open-modal="modal-findings" class="group inline-flex items-center gap-2 font-heading text-xs font-extrabold tracking-[0.14em] uppercase text-accent hover:text-ink transition-colors">
+                                    <span>View Audit &amp; Roadmap</span>
+                                    <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. "— BY THE NUMBERS" COUNTER-TILTED DOUBLE RIBBONS ==================== -->
+        <section id="numbers" class="py-16 sm:py-24 overflow-hidden" style="background-color: var(--dark-band); color: var(--dark-ink);">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 mb-10">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-[1.5px] bg-[#2DD4BF] inline-block"></span>
+                    <span class="font-heading text-xs font-bold tracking-[0.18em] uppercase text-[#94A3B8]">BY THE NUMBERS</span>
+                </div>
+            </div>
+
+            <div class="space-y-5 py-4">
+                <!-- Ribbon 1: Soft Muted Teal (#CBEAE7), Deep Navy Text -->
+                <div class="ribbon-top marquee-outer py-3.5 shadow-lg" style="background-color: #CBEAE7; color: #14263D;">
+                    <div class="marquee-track items-center">
+                        <div class="flex items-center gap-8 pr-8">
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal">702K</strong><span class="font-heading text-[11px] font-extrabold tracking-[0.14em] uppercase">Search Impressions</span></span>
+                            <span class="text-[#168B84] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal">11.9K</strong><span class="font-heading text-[11px] font-extrabold tracking-[0.14em] uppercase">Organic Clicks</span></span>
+                            <span class="text-[#168B84] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal">1.39</strong><span class="font-heading text-[11px] font-extrabold tracking-[0.14em] uppercase">Best Query Avg. Pos</span></span>
+                            <span class="text-[#168B84] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal">16 Months</strong><span class="font-heading text-[11px] font-extrabold tracking-[0.14em] uppercase">Live GSC Data</span></span>
+                            <span class="text-[#168B84] text-sm">&#10035;</span>
+                        </div>
+                        <div class="flex items-center gap-8 pr-8">
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal">702K</strong><span class="font-heading text-[11px] font-extrabold tracking-[0.14em] uppercase">Search Impressions</span></span>
+                            <span class="text-[#168B84] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal">11.9K</strong><span class="font-heading text-[11px] font-extrabold tracking-[0.14em] uppercase">Organic Clicks</span></span>
+                            <span class="text-[#168B84] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal">1.39</strong><span class="font-heading text-[11px] font-extrabold tracking-[0.14em] uppercase">Best Query Avg. Pos</span></span>
+                            <span class="text-[#168B84] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal">16 Months</strong><span class="font-heading text-[11px] font-extrabold tracking-[0.14em] uppercase">Live GSC Data</span></span>
+                            <span class="text-[#168B84] text-sm">&#10035;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ribbon 2: Deep Charcoal-Navy (#162234) with Subtle Teal Border -->
+                <div class="ribbon-bottom marquee-outer py-3.5 border-y" style="background-color: #162234; border-color: rgba(45, 212, 191, 0.25);">
+                    <div class="marquee-track-reverse items-center">
+                        <div class="flex items-center gap-8 pr-8">
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal text-white">10.5</strong><span class="font-heading text-[11px] font-bold tracking-[0.14em] uppercase text-[#94A3B8]">Avg. Position</span></span>
+                            <span class="text-[#2DD4BF] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal text-white">10.59%</strong><span class="font-heading text-[11px] font-bold tracking-[0.14em] uppercase text-[#94A3B8]">Top Query CTR</span></span>
+                            <span class="text-[#2DD4BF] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal text-white">5,501</strong><span class="font-heading text-[11px] font-bold tracking-[0.14em] uppercase text-[#94A3B8]">Clicks From Top 5 Pages</span></span>
+                            <span class="text-[#2DD4BF] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal text-white">5.87</strong><span class="font-heading text-[11px] font-bold tracking-[0.14em] uppercase text-[#94A3B8]">Mobile Avg. Pos</span></span>
+                            <span class="text-[#2DD4BF] text-sm">&#10035;</span>
+                        </div>
+                        <div class="flex items-center gap-8 pr-8">
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal text-white">10.5</strong><span class="font-heading text-[11px] font-bold tracking-[0.14em] uppercase text-[#94A3B8]">Avg. Position</span></span>
+                            <span class="text-[#2DD4BF] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal text-white">10.59%</strong><span class="font-heading text-[11px] font-bold tracking-[0.14em] uppercase text-[#94A3B8]">Top Query CTR</span></span>
+                            <span class="text-[#2DD4BF] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal text-white">5,501</strong><span class="font-heading text-[11px] font-bold tracking-[0.14em] uppercase text-[#94A3B8]">Clicks From Top 5 Pages</span></span>
+                            <span class="text-[#2DD4BF] text-sm">&#10035;</span>
+                            <span class="flex items-baseline gap-2.5"><strong class="font-serif italic text-3xl sm:text-4xl font-normal text-white">5.87</strong><span class="font-heading text-[11px] font-bold tracking-[0.14em] uppercase text-[#94A3B8]">Mobile Avg. Pos</span></span>
+                            <span class="text-[#2DD4BF] text-sm">&#10035;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. TOOLS & CAPABILITIES (2x2 EDITORIAL GRID) ==================== -->
+        <section id="capabilities" class="py-16 sm:py-20 reveal">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="mb-12">
+                    <h2 class="leading-none">
+                        <span class="block font-serif italic font-medium text-5xl sm:text-6xl leading-[1.04] text-ink">Tools &amp;</span>
+                        <span class="block slanted-sans text-3xl sm:text-4xl text-accent pl-10 sm:pl-14 mt-1">CAPABILITIES</span>
+                    </h2>
+                    <p class="mt-4 text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+                        How I work, the platforms I use daily, and how I can contribute to your team or project.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Card 1: Commercial Value -->
+                    <article class="surface-card rounded-2xl p-6 sm:p-7 space-y-4 hover:-translate-y-0.5 hover:shadow-md">
+                        <p class="font-heading text-[11px] font-bold tracking-[0.16em] uppercase text-accent">Commercial Value</p>
+                        <h3 class="font-serif text-3xl text-ink leading-tight">How I Help Businesses &amp; Teams</h3>
+                        <ul class="space-y-3 text-sm text-muted leading-relaxed">
+                            <li><strong class="font-heading font-bold text-ink">Identify Organic Opportunities</strong> &mdash; Discover relevant keyword opportunities and competitor content gaps.</li>
+                            <li><strong class="font-heading font-bold text-ink">Improve Content &amp; Website Structure</strong> &mdash; Optimize content, on-page elements, internal linking, and WordPress presentation.</li>
+                            <li><strong class="font-heading font-bold text-ink">Turn Search Data into Action</strong> &mdash; Use Google Search Console to identify ranking opportunities, CTR gaps, and improvement priorities.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 2: Tools & Technical Stack -->
+                    <article class="surface-card rounded-2xl p-6 sm:p-7 space-y-4 hover:-translate-y-0.5 hover:shadow-md">
+                        <p class="font-heading text-[11px] font-bold tracking-[0.16em] uppercase text-accent">Daily Platforms</p>
+                        <h3 class="font-serif text-3xl text-ink leading-tight">Tools &amp; Technical Stack</h3>
+                        <div class="space-y-3.5">
+                            <div>
+                                <p class="font-heading text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">SEO &amp; Research</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">Google Search Console</span>
+                                    <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">Google Trends</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="font-heading text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">Website &amp; Performance</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">WordPress</span>
+                                    <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">Google PageSpeed Insights</span>
+                                    <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">Google Lighthouse</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="font-heading text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">Design &amp; Code</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">Canva</span>
+                                    <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">HTML</span>
+                                    <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">CSS</span>
+                                    <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">JavaScript</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Supporting Capabilities -->
+                    <article class="surface-card rounded-2xl p-6 sm:p-7 space-y-4 hover:-translate-y-0.5 hover:shadow-md">
+                        <p class="font-heading text-[11px] font-bold tracking-[0.16em] uppercase text-accent">Additional Skills</p>
+                        <h3 class="font-serif text-3xl text-ink leading-tight">Supporting Capabilities</h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">WordPress Theme Design</span>
+                            <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">SEO Content Writing</span>
+                            <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">Website Management</span>
+                            <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">Social Media Content Strategy</span>
+                            <span class="px-3 py-1 rounded-full bg-pill text-xs font-medium text-ink">Graphic Design &amp; Copywriting</span>
+                        </div>
+                        <p class="text-xs text-muted leading-relaxed pt-2 border-t border-token">
+                            Basic familiarity with third-party Domain Authority metrics and limited hands-on backlink-building experience, alongside an understanding of website authority improvement strategies.
+                        </p>
+                    </article>
+
+                    <!-- Card 4: Working Together (Dual Audience) -->
+                    <article class="surface-card rounded-2xl p-6 sm:p-7 space-y-4 hover:-translate-y-0.5 hover:shadow-md">
+                        <p class="font-heading text-[11px] font-bold tracking-[0.16em] uppercase text-accent">Two Paths &mdash; Equally Open</p>
+                        <h3 class="font-serif text-3xl text-ink leading-tight">Working Together</h3>
+                        <div class="space-y-3">
+                            <div class="rounded-xl p-3.5 border border-token" style="background-color: var(--bg-subtle);">
+                                <p class="font-heading text-[10px] font-extrabold tracking-[0.14em] uppercase text-accent">For Recruiters</p>
+                                <p class="font-heading font-bold text-sm text-ink mt-0.5">Open to Full-Time SEO Opportunities</p>
+                                <p class="text-xs text-muted mt-1 leading-relaxed">SEO Specialist, SEO Executive, SEO Content Strategist, and WordPress SEO roles.</p>
+                            </div>
+                            <div class="rounded-xl p-3.5 border border-token" style="background-color: var(--bg-subtle);">
+                                <p class="font-heading text-[10px] font-extrabold tracking-[0.14em] uppercase text-accent">For Potential Clients</p>
+                                <p class="font-heading font-bold text-sm text-ink mt-0.5">Available for Freelance SEO Projects</p>
+                                <p class="text-xs text-muted mt-1 leading-relaxed">Remote &amp; international collaboration on keyword research, content strategy, on-page SEO, and WordPress optimization.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. SIGNATURE DARK CONVERSATIONAL CONTACT SECTION ==================== -->
+        <section id="contact" class="pt-16 sm:pt-24 pb-10" style="background-color: var(--dark-band); color: var(--dark-ink);">
+            <div class="max-w-xl mx-auto px-4 sm:px-6 space-y-12">
+
+                <p class="text-center font-serif italic text-2xl sm:text-3xl text-white/95">
+                    You scrolled all the way down. That deserves a reply.
+                </p>
+
+                <!-- Conversational Chat Window Card (Interactive Mini-Chat + Direct Email) -->
+                <div id="chat-window" class="rounded-[20px] border p-5 sm:p-6 space-y-4" style="background-color: var(--dark-card); border-color: var(--dark-border);">
+                    <div class="flex items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--dark-border);">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full overflow-hidden shrink-0 flex items-center justify-center font-serif italic text-lg text-[#14263D]" style="background-color: #CBEAE7;">
+                                <img src="profile.jpg" alt="Anuj Soni" class="w-full h-full object-cover" onerror="this.remove();">
+                                <span aria-hidden="true">AS</span>
+                            </div>
+                            <div>
+                                <p class="font-heading font-bold text-sm text-white">Anuj</p>
+                                <p class="text-xs text-[#94A3B8] flex items-center gap-1.5">
+                                    <span class="relative flex h-2 w-2">
+                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                                    </span>
+                                    usually replies within a day
+                                </p>
+                            </div>
+                        </div>
+                        <span class="font-heading text-[10px] font-bold tracking-[0.12em] uppercase px-2.5 py-1 rounded-full border text-[#CBEAE7]" style="border-color: var(--dark-border);">Quick Chat</span>
+                    </div>
+
+                    <!-- Scrollable Chat Thread -->
+                    <div id="chat-messages" class="space-y-3 text-sm leading-relaxed max-h-72 overflow-y-auto pr-1">
+                        <div class="chat-bubble px-4 py-3 rounded-2xl rounded-tl-sm bg-[#1E2E45] text-white/95 w-fit" style="transition-delay: 80ms;">
+                            hi! thanks for reading this far
+                        </div>
+                        <div class="chat-bubble px-4 py-3 rounded-2xl rounded-tl-sm bg-[#1E2E45] text-white/95 max-w-md" style="transition-delay: 240ms;">
+                            whether you're hiring for a full-time SEO role or looking for a freelance specialist to improve your WordPress site's organic visibility, I'd love to hear what you're working on.
+                        </div>
+                        <div class="chat-bubble px-4 py-3 rounded-2xl rounded-tl-sm font-medium w-fit" style="background-color: #CBEAE7; color: #14263D; transition-delay: 420ms;">
+                            ask me something quick below, or click Email Me directly &darr;
+                        </div>
+                    </div>
+
+                    <!-- Clickable Quick-Reply Chips -->
+                    <div class="flex flex-wrap gap-2 pt-1" role="group" aria-label="Quick chat questions">
+                        <button type="button" data-quick-ask="Are you open to full-time SEO roles?" class="px-3 py-1.5 rounded-full border text-[11px] font-medium text-[#CBEAE7] hover:border-[#2DD4BF] hover:bg-[#1E2E45] transition-colors" style="border-color: var(--dark-border);">Full-time roles?</button>
+                        <button type="button" data-quick-ask="What freelance SEO services do you offer?" class="px-3 py-1.5 rounded-full border text-[11px] font-medium text-[#CBEAE7] hover:border-[#2DD4BF] hover:bg-[#1E2E45] transition-colors" style="border-color: var(--dark-border);">Freelance services?</button>
+                        <button type="button" data-quick-ask="Tell me about StarsCraze.com results" class="px-3 py-1.5 rounded-full border text-[11px] font-medium text-[#CBEAE7] hover:border-[#2DD4BF] hover:bg-[#1E2E45] transition-colors" style="border-color: var(--dark-border);">StarsCraze results?</button>
+                        <button type="button" data-quick-ask="How can I contact you directly?" class="px-3 py-1.5 rounded-full border text-[11px] font-medium text-[#CBEAE7] hover:border-[#2DD4BF] hover:bg-[#1E2E45] transition-colors" style="border-color: var(--dark-border);">Contact info?</button>
+                    </div>
+
+                    <!-- Mini Interactive Chat Input -->
+                    <form id="mini-chat-form" class="flex items-center gap-2 pt-1" autocomplete="off">
+                        <label for="mini-chat-input" class="sr-only">Type a quick message to Anuj</label>
+                        <input id="mini-chat-input" type="text" placeholder="Ask a quick question here..." class="flex-1 px-4 py-2.5 rounded-full border text-xs sm:text-sm text-white placeholder-[#7F93AA] focus:outline-none focus:border-[#2DD4BF] transition-colors" style="background-color: var(--dark-input); border-color: var(--dark-border);">
+                        <button type="submit" aria-label="Send chat message" class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center font-bold transition-transform hover:scale-105" style="background-color: #CBEAE7; color: #14263D;">&rarr;</button>
+                    </form>
+
+                    <!-- Direct Email & Quick Action Pills -->
+                    <div class="pt-3 border-t flex flex-wrap items-center gap-2.5" style="border-color: var(--dark-border);">
+                        <a href="mailto:anujsoniconnect@gmail.com?subject=Hello%20Anuj%20%E2%80%94%20SEO%20Opportunity%20%2F%20Project&body=Hi%20Anuj%2C%0A%0AI%20visited%20your%20SEO%20portfolio%20and%20would%20like%20to%20connect%20regarding%20" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-heading font-extrabold tracking-wider uppercase transition-transform hover:-translate-y-0.5" style="background-color: #CBEAE7; color: #14263D;">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/></svg>
+                            Email Me &#8599;
+                        </a>
+                        <a href="https://www.linkedin.com/in/anuj-sonii/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-heading font-bold tracking-wider uppercase text-white hover:border-[#2DD4BF] hover:text-[#2DD4BF] transition-colors" style="border-color: var(--dark-border);">
+                            LinkedIn &#8599;
+                        </a>
+                        <a href="https://www.starscraze.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-heading font-bold tracking-wider uppercase text-white hover:border-[#2DD4BF] hover:text-[#2DD4BF] transition-colors" style="border-color: var(--dark-border);">
+                            StarsCraze.com &#8599;
+                        </a>
+                        <button type="button" id="copy-email-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-heading font-semibold tracking-wider uppercase text-[#94A3B8] hover:border-[#2DD4BF] hover:text-white transition-colors" style="border-color: var(--dark-border);">
+                            <span id="copy-email-label">Copy Email</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rotating 10-Petal "say hi" Starburst Badge -->
+                <div class="flex justify-center py-1">
+                    <div class="say-hi-ring relative w-[140px] h-[140px] rounded-full border border-dashed flex items-center justify-center" style="border-color: rgba(255,255,255,0.16);">
+                        <svg class="w-24 h-24 text-[#168B84] spin-slow" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                            <g transform="translate(50,50)">
+                                <rect x="-5" y="-44" width="10" height="88" rx="5"/>
+                                <rect x="-5" y="-44" width="10" height="88" rx="5" transform="rotate(36)"/>
+                                <rect x="-5" y="-44" width="10" height="88" rx="5" transform="rotate(72)"/>
+                                <rect x="-5" y="-44" width="10" height="88" rx="5" transform="rotate(108)"/>
+                                <rect x="-5" y="-44" width="10" height="88" rx="5" transform="rotate(144)"/>
+                            </g>
+                        </svg>
+                        <span class="absolute w-14 h-14 rounded-full flex items-center justify-center font-serif italic text-xl text-white pointer-events-none" style="background-color: var(--dark-band);">say hi</span>
+                    </div>
+                </div>
+
+                <!-- Minimal Dark Contact Form with Dual-Audience Role Selector -->
+                <div class="max-w-[520px] mx-auto rounded-[20px] border p-5 sm:p-7" style="background-color: var(--dark-card); border-color: var(--dark-border);">
+                    <form id="contact-form" class="space-y-3.5" novalidate>
+                        <!-- Interactive Role Selector Pills -->
+                        <div class="flex flex-wrap gap-2 pb-1" role="group" aria-label="Inquiry type">
+                            <button type="button" data-role-pill="Full-Time SEO Role" class="role-pill px-3.5 py-2 rounded-full font-heading text-[11px] font-bold tracking-wider uppercase transition-colors" style="background-color: #CBEAE7; color: #14263D;">Full-Time SEO Role</button>
+                            <button type="button" data-role-pill="Freelance SEO Project" class="role-pill px-3.5 py-2 rounded-full border font-heading text-[11px] font-bold tracking-wider uppercase text-[#94A3B8] hover:text-white transition-colors" style="border-color: var(--dark-border);">Freelance SEO Project</button>
+                        </div>
+
+                        <div>
+                            <label for="sender-name" class="sr-only">Your name</label>
+                            <input id="sender-name" name="name" type="text" required placeholder="Your name" class="w-full px-4 py-3.5 rounded-[14px] border text-sm text-white placeholder-[#7F93AA] focus:outline-none focus:border-[#2DD4BF] transition-colors" style="background-color: var(--dark-input); border-color: var(--dark-border);">
+                        </div>
+                        <div>
+                            <label for="sender-email" class="sr-only">Your email, so I can reply</label>
+                            <input id="sender-email" name="email" type="email" required placeholder="Your email, so I can reply" class="w-full px-4 py-3.5 rounded-[14px] border text-sm text-white placeholder-[#7F93AA] focus:outline-none focus:border-[#2DD4BF] transition-colors" style="background-color: var(--dark-input); border-color: var(--dark-border);">
+                        </div>
+                        <div>
+                            <label for="sender-message" class="sr-only">What are you working on?</label>
+                            <textarea id="sender-message" name="message" rows="3" required placeholder="What are you working on?" class="w-full px-4 py-3.5 rounded-[14px] border text-sm text-white placeholder-[#7F93AA] focus:outline-none focus:border-[#2DD4BF] resize-none transition-colors" style="background-color: var(--dark-input); border-color: var(--dark-border);"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                            <div id="form-status" class="text-xs text-[#2DD4BF] min-h-[1rem]" role="status" aria-live="polite"></div>
+                            <button type="submit" class="inline-flex items-center justify-center gap-2.5 pl-5 pr-2.5 py-2 rounded-full font-heading text-xs font-extrabold tracking-[0.14em] uppercase transition-all hover:-translate-y-0.5 self-end" style="background-color: #CBEAE7; color: #14263D;">
+                                <span>Send</span>
+                                <span class="w-7 h-7 rounded-full bg-[#14263D]/15 flex items-center justify-center text-sm" aria-hidden="true">&rarr;</span>
+                            </button>
+                        </div>
+
+                        <p class="text-[11px] text-[#7F93AA] leading-relaxed pt-2">
+                            Sends directly to <span class="text-[#CBEAE7]">anujsoniconnect@gmail.com</span> &mdash; ready to connect to Web3Forms or Formspree on GitHub Pages.
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Minimal Editorial Footer -->
+                <footer class="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-heading font-semibold tracking-[0.12em] uppercase text-[#7F93AA]" style="border-color: var(--dark-border);">
+                    <span>ANUJ SONI &middot; SEO SPECIALIST</span>
+                    <span>&copy; 2026 &middot; <a href="mailto:anujsoniconnect@gmail.com" class="hover:text-[#CBEAE7] transition-colors">ANUJSONICONNECT@GMAIL.COM</a></span>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 10. FLOATING ACCESSIBILITY WIDGET ==================== -->
+    <div class="fixed bottom-5 right-5 z-50">
+        <div id="a11y-popover" class="hidden mb-3 w-64 rounded-2xl surface-card shadow-2xl p-4 space-y-3 backdrop-blur-md" role="dialog" aria-label="Accessibility options">
+            <div class="flex items-center justify-between border-b border-token pb-2">
+                <span class="font-heading text-xs font-extrabold tracking-[0.12em] uppercase text-ink">Accessibility</span>
+                <button type="button" id="a11y-close" aria-label="Close accessibility menu" class="text-muted hover:text-ink text-sm px-1">&times;</button>
+            </div>
+            <label class="flex items-center justify-between text-xs text-ink cursor-pointer">
+                <span>Larger Text</span>
+                <input type="checkbox" id="toggle-large-text" class="accent-[#168B84] w-4 h-4">
+            </label>
+            <label class="flex items-center justify-between text-xs text-ink cursor-pointer">
+                <span>High Contrast</span>
+                <input type="checkbox" id="toggle-high-contrast" class="accent-[#168B84] w-4 h-4">
+            </label>
+            <label class="flex items-center justify-between text-xs text-ink cursor-pointer">
+                <span>Reduced Motion</span>
+                <input type="checkbox" id="toggle-reduced-motion" class="accent-[#168B84] w-4 h-4">
+            </label>
+        </div>
+
+        <button id="a11y-btn" type="button" aria-label="Open accessibility options" aria-expanded="false" class="w-12 h-12 rounded-full surface-card shadow-lg flex items-center justify-center text-ink hover:border-[var(--accent)] hover:text-accent transition-all hover:scale-105 ml-auto">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="5" r="2"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 9h16M12 9v5m0 0l-3 6m3-6l3 6"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ==================== INTERACTIVE CASE STUDY MODALS ==================== -->
+
+    <!-- MODAL 1: StarsCraze.com Case Study + Interactive 16-Month SVG Chart -->
+    <div id="modal-case-study" class="modal fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
+        <div class="modal-panel surface-card rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-token" style="background-color: var(--bg-surface);">
+                <div>
+                    <p class="font-heading text-[10px] font-bold tracking-[0.14em] uppercase text-accent">Case Study 01</p>
+                    <h3 id="modal-1-title" class="font-serif text-2xl sm:text-3xl text-ink">StarsCraze.com &mdash; Live SEO &amp; WordPress</h3>
+                </div>
+                <button type="button" data-close-modal aria-label="Close modal" class="w-9 h-9 rounded-full border border-token flex items-center justify-center text-muted hover:text-ink text-lg">&times;</button>
+            </div>
+
+            <div class="p-6 space-y-5 text-sm text-muted leading-relaxed">
+                <p>
+                    <strong class="text-ink">Website:</strong> <a href="https://www.starscraze.com/" target="_blank" rel="noopener noreferrer" class="text-accent underline">https://www.starscraze.com/</a> &middot;
+                    <strong class="text-ink">Niche:</strong> Entertainment &amp; Celebrity (Biographies, Net Worth &amp; Lifestyle) &middot;
+                    <strong class="text-ink">Platform:</strong> WordPress.
+                </p>
+
+                <p>
+                    During the 16-month reporting period (July 26, 2025 &ndash; November 25, 2026), StarsCraze.com recorded <strong class="text-ink">702K search impressions</strong> and <strong class="text-ink">11.9K organic clicks</strong> in Google Search Console.
+                </p>
+
+                <div class="rounded-xl p-4 border-l-4 border-l-[#168B84]" style="background-color: var(--bg-subtle);">
+                    <p class="font-heading font-bold text-xs uppercase tracking-wider text-ink mb-1">First-Month Learning Story</p>
+                    <p>
+                        The first month was challenging because pages were not getting indexed and organic traffic was effectively zero. I spent a full month learning indexing, troubleshooting, and understanding how Google Search works before moving systematically into keyword research, competitor analysis, and content optimization.
+                    </p>
+                </div>
+
+                <!-- Interactive 16-Month Pure-SVG Chart -->
+                <div class="rounded-xl p-4 border border-token" style="background-color: var(--bg-subtle);">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                        <span class="font-heading text-[11px] font-bold tracking-[0.12em] uppercase text-ink">16-Month Verified Monthly Trend</span>
+                        <div class="inline-flex rounded-full p-1 border border-token self-start sm:self-auto" style="background-color: var(--bg-surface);" role="group" aria-label="Chart metric selector">
+                            <button type="button" data-chart-metric="clicks" class="chart-pill px-3 py-1 rounded-full font-heading text-[10px] font-bold uppercase tracking-wider bg-accent text-white">Organic Clicks</button>
+                            <button type="button" data-chart-metric="impressions" class="chart-pill px-3 py-1 rounded-full font-heading text-[10px] font-bold uppercase tracking-wider text-muted hover:text-ink">Impressions</button>
+                            <button type="button" data-chart-metric="avgPos" class="chart-pill px-3 py-1 rounded-full font-heading text-[10px] font-bold uppercase tracking-wider text-muted hover:text-ink">Avg. Pos (Inv.)</button>
+                        </div>
+                    </div>
+                    <svg id="gsc-svg-chart" viewBox="0 0 700 205" class="w-full h-auto block rounded-lg p-1" style="background-color: var(--bg-surface);" role="img" aria-label="Interactive 16-month Google Search Console chart"></svg>
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span id="chart-caption" class="text-muted">Hover or tap points to inspect monthly figures.</span>
+                        <span id="chart-hover-val" class="font-heading font-bold text-accent"></span>
+                    </div>
+                </div>
+
+                <p class="text-xs">
+                    <strong class="text-ink">*Average Position:</strong> Average Position represents the average position of the site's topmost result across impressions during the selected reporting period. It does not represent the ranking of every individual keyword.
+                </p>
+
+                <div>
+                    <p class="font-heading font-bold text-xs uppercase tracking-wider text-ink mb-2.5">Completed Responsibilities (14 Areas)</p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <li>&bull; WordPress website and theme design from scratch</li>
+                        <li>&bull; Website layout and structure</li>
+                        <li>&bull; Keyword research and search intent analysis</li>
+                        <li>&bull; Competitor research and content gap analysis</li>
+                        <li>&bull; SEO content writing and publishing</li>
+                        <li>&bull; Topical planning and content strategy</li>
+                        <li>&bull; On-page SEO implementation</li>
+                        <li>&bull; Title tags, meta descriptions &amp; heading structure</li>
+                        <li>&bull; Internal linking</li>
+                        <li>&bull; Image optimization</li>
+                        <li>&bull; Performance optimization and ongoing maintenance</li>
+                        <li>&bull; Content development with attention to Google's E-E-A-T concepts</li>
+                        <li>&bull; Google Search Console performance monitoring</li>
+                        <li>&bull; Basic familiarity with third-party Domain Authority metrics &amp; limited hands-on backlink-building experience</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Verified Search Console Rankings -->
+    <div id="modal-rankings" class="modal fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-2-title">
+        <div class="modal-panel surface-card rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-token" style="background-color: var(--bg-surface);">
+                <div>
+                    <p class="font-heading text-[10px] font-bold tracking-[0.14em] uppercase text-accent">Verified GSC Export &middot; Jul 26, 2025 &ndash; Nov 25, 2026</p>
+                    <h3 id="modal-2-title" class="font-serif text-2xl sm:text-3xl text-ink">Selected High-Ranking Queries &amp; Pages</h3>
+                </div>
+                <button type="button" data-close-modal aria-label="Close modal" class="w-9 h-9 rounded-full border border-token flex items-center justify-center text-muted hover:text-ink text-lg">&times;</button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div class="inline-flex flex-wrap rounded-full p-1 border border-token" style="background-color: var(--bg-subtle);" role="tablist">
+                    <button type="button" role="tab" aria-selected="true" data-modal-tab="tab-panel-queries" class="modal-tab-btn px-4 py-1.5 rounded-full font-heading text-xs font-bold uppercase tracking-wider bg-accent text-white">Selected High-Ranking Queries (Top 5)</button>
+                    <button type="button" role="tab" aria-selected="false" data-modal-tab="tab-panel-pages" class="modal-tab-btn px-4 py-1.5 rounded-full font-heading text-xs font-bold uppercase tracking-wider text-muted">Selected High-Ranking Pages (Top 5)</button>
+                </div>
+
+                <!-- Queries Table -->
+                <div id="tab-panel-queries" class="space-y-3">
+                    <p class="text-xs text-muted">Selection criteria: &ge;100 clicks &amp; &ge;1,000 impressions, ranked by lowest average position.</p>
+                    <div class="overflow-x-auto rounded-xl border border-token">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="text-white font-heading text-[11px] uppercase tracking-wider" style="background-color: #14263D;">
+                                    <th class="py-2.5 px-3.5">Search Query</th>
+                                    <th class="py-2.5 px-3 text-right">Clicks</th>
+                                    <th class="py-2.5 px-3 text-right">Impressions</th>
+                                    <th class="py-2.5 px-3 text-right">CTR</th>
+                                    <th class="py-2.5 px-3.5 text-right">Avg. Pos.</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[var(--border-color)]">
+                                <tr><td class="py-2.5 px-3.5 font-medium text-ink">rahesha sehgal husband</td><td class="py-2.5 px-3 text-right tabular-nums">141</td><td class="py-2.5 px-3 text-right tabular-nums">2,109</td><td class="py-2.5 px-3 text-right tabular-nums">6.69%</td><td class="py-2.5 px-3.5 text-right font-bold text-accent tabular-nums">1.39</td></tr>
+                                <tr><td class="py-2.5 px-3.5 font-medium text-ink">medha yadav jist husband</td><td class="py-2.5 px-3 text-right tabular-nums">186</td><td class="py-2.5 px-3 text-right tabular-nums">1,810</td><td class="py-2.5 px-3 text-right tabular-nums">10.28%</td><td class="py-2.5 px-3.5 text-right font-bold text-accent tabular-nums">1.47</td></tr>
+                                <tr><td class="py-2.5 px-3.5 font-medium text-ink">shashi tushar sharma husband name</td><td class="py-2.5 px-3 text-right tabular-nums">125</td><td class="py-2.5 px-3 text-right tabular-nums">1,841</td><td class="py-2.5 px-3 text-right tabular-nums">6.79%</td><td class="py-2.5 px-3.5 text-right font-bold text-accent tabular-nums">2.30</td></tr>
+                                <tr><td class="py-2.5 px-3.5 font-medium text-ink">tamanna sharma poet age</td><td class="py-2.5 px-3 text-right tabular-nums">186</td><td class="py-2.5 px-3 text-right tabular-nums">2,300</td><td class="py-2.5 px-3 text-right tabular-nums">8.09%</td><td class="py-2.5 px-3.5 text-right font-bold text-accent tabular-nums">3.73</td></tr>
+                                <tr><td class="py-2.5 px-3.5 font-medium text-ink">chaar diwaari net worth</td><td class="py-2.5 px-3 text-right tabular-nums">191</td><td class="py-2.5 px-3 text-right tabular-nums">1,803</td><td class="py-2.5 px-3 text-right tabular-nums">10.59%</td><td class="py-2.5 px-3.5 text-right font-bold text-accent tabular-nums">4.06</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pages Table -->
+                <div id="tab-panel-pages" class="hidden space-y-3">
+                    <p class="text-xs text-muted">Selection criteria: &ge;250 clicks &amp; &ge;5,000 impressions, ranked by lowest average position.</p>
+                    <div class="overflow-x-auto rounded-xl border border-token">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="text-white font-heading text-[11px] uppercase tracking-wider" style="background-color: #14263D;">
+                                    <th class="py-2.5 px-3.5">Page URL</th>
+                                    <th class="py-2.5 px-3 text-right">Clicks</th>
+                                    <th class="py-2.5 px-3 text-right">Impressions</th>
+                                    <th class="py-2.5 px-3 text-right">CTR</th>
+                                    <th class="py-2.5 px-3.5 text-right">Avg. Pos.</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[var(--border-color)]">
+                                <tr><td class="py-2.5 px-3.5 break-all"><a href="https://www.starscraze.com/rahesha-sehgal/" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">https://www.starscraze.com/rahesha-sehgal/</a></td><td class="py-2.5 px-3 text-right tabular-nums">545</td><td class="py-2.5 px-3 text-right tabular-nums">7,790</td><td class="py-2.5 px-3 text-right tabular-nums">7.00%</td><td class="py-2.5 px-3.5 text-right font-bold text-accent tabular-nums">4.46</td></tr>
+                                <tr><td class="py-2.5 px-3.5 break-all"><a href="https://www.starscraze.com/shashi-tushar-sharma-age/" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">https://www.starscraze.com/shashi-tushar-sharma-age/</a></td><td class="py-2.5 px-3 text-right tabular-nums">896</td><td class="py-2.5 px-3 text-right tabular-nums">11,237</td><td class="py-2.5 px-3 text-right tabular-nums">7.97%</td><td class="py-2.5 px-3.5 text-right font-bold text-accent tabular-nums">4.82</td></tr>
+                                <tr><td class="py-2.5 px-3.5 break-all"><a href="https://www.starscraze.com/medha-yadav-journalist-reporter/" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">https://www.starscraze.com/medha-yadav-journalist-reporter/</a></td><td class="py-2.5 px-3 text-right tabular-nums">2,588</td><td class="py-2.5 px-3 text-right tabular-nums">45,210</td><td class="py-2.5 px-3 text-right tabular-nums">5.72%</td><td class="py-2.5 px-3.5 text-right font-bold text-accent tabular-nums">5.41</td></tr>
+                                <tr><td class="py-2.5 px-3.5 break-all"><a href="https://www.starscraze.com/tamanna-sharma-poet-age/" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">https://www.starscraze.com/tamanna-sharma-poet-age/</a></td><td class="py-2.5 px-3 text-right tabular-nums">1,176</td><td class="py-2.5 px-3 text-right tabular-nums">26,790</td><td class="py-2.5 px-3 text-right tabular-nums">4.39%</td><td class="py-2.5 px-3.5 text-right font-bold text-accent tabular-nums">5.52</td></tr>
+                                <tr><td class="py-2.5 px-3.5 break-all"><a href="https://www.starscraze.com/rj-princy-parikh/" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">https://www.starscraze.com/rj-princy-parikh/</a></td><td class="py-2.5 px-3 text-right tabular-nums">296</td><td class="py-2.5 px-3 text-right tabular-nums">9,227</td><td class="py-2.5 px-3 text-right tabular-nums">3.21%</td><td class="py-2.5 px-3.5 text-right font-bold text-accent tabular-nums">7.06</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <p class="text-xs text-muted pt-2 border-t border-token">
+                    Combined Top 5 pages generated <strong class="text-ink">5,501 clicks</strong> across <strong class="text-ink">100,254 impressions</strong> (46.4% of total 11,860 daily clicks).
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Audit & Improvement Roadmap -->
+    <div id="modal-findings" class="modal fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-3-title">
+        <div class="modal-panel surface-card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-token" style="background-color: var(--bg-surface);">
+                <div>
+                    <p class="font-heading text-[10px] font-bold tracking-[0.14em] uppercase text-accent">Diagnostic Breakdown</p>
+                    <h3 id="modal-3-title" class="font-serif text-2xl sm:text-3xl text-ink">What I Learned From the Data</h3>
+                </div>
+                <button type="button" data-close-modal aria-label="Close modal" class="w-9 h-9 rounded-full border border-token flex items-center justify-center text-muted hover:text-ink text-lg">&times;</button>
+            </div>
+
+            <div class="p-6 space-y-5 text-sm text-muted leading-relaxed">
+                <div class="rounded-xl p-4 border border-token" style="background-color: var(--bg-subtle);">
+                    <p class="font-heading font-bold text-xs uppercase tracking-wider text-ink mb-2">1. Verified Observations From the Data (Actual Export)</p>
+                    <ul class="space-y-2.5">
+                        <li>&bull; <strong class="text-ink">Strong intent match drives high CTR:</strong> Selected top-4 queries earned 6.69%&ndash;10.59% CTR vs. the 1.7% site-wide average.</li>
+                        <li>&bull; <strong class="text-ink">High-impression CTR gaps on Page 1:</strong> Pages like <code class="text-ink">/hem-k-saroya/</code> (52,417 impr, 1.54% CTR, pos 7.28), <code class="text-ink">/dalai-mulchandani/</code> (41,175 impr, 0.29% CTR, pos 4.87), and <code class="text-ink">/nayab-midha-net-worth/</code> (38,921 impr, 0.61% CTR, pos 7.21) show significant untapped click potential.</li>
+                        <li>&bull; <strong class="text-ink">Mobile vs. Desktop gap:</strong> Mobile averaged position 5.87 (10,090 clicks; 512,163 impr) while Desktop averaged position 24.24 (1,536 clicks; 176,437 impr).</li>
+                        <li>&bull; <strong class="text-ink">Traffic concentration:</strong> Top 5 selected pages generated 46.4% of total clicks (5,501 of 11,860).</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-xl p-4 border border-token" style="background-color: var(--bg-surface);">
+                    <p class="font-heading font-bold text-xs uppercase tracking-wider text-accent mb-2">2. Planned Future Recommendations (Not Yet Implemented)</p>
+                    <ul class="space-y-2.5">
+                        <li>&bull; Rewrite title tags and meta descriptions on high-impression, sub-2% CTR pages to lift click capture without needing new content.</li>
+                        <li>&bull; Audit desktop layout, above-the-fold readability, and Core Web Vitals via PageSpeed Insights &amp; Lighthouse to narrow the desktop ranking gap.</li>
+                        <li>&bull; Expand internal linking from top-performing biography clusters to mid-ranking pages (positions 8&ndash;15) to reduce traffic concentration risk.</li>
+                        <li>&bull; <strong class="text-ink">Domain Authority &amp; E-E-A-T Note:</strong> Domain Authority is a third-party SEO metric (not a Google ranking factor), and Google's E-E-A-T concepts guide content quality rather than guaranteeing rankings.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT (ZERO EXTERNAL JS) ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const root = document.documentElement;
+
+            /* 1. Ultra-Thin Scroll Progress Bar */
+            const progressBar = document.getElementById('scroll-progress');
+            function updateScrollProgress() {
+                const scrollTop = window.scrollY || root.scrollTop;
+                const docHeight = root.scrollHeight - root.clientHeight;
+                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+            }
+            window.addEventListener('scroll', updateScrollProgress, { passive: true });
+            updateScrollProgress();
+
+            /* 2. Theme Toggle (Persisted in localStorage) */
+            const themeBtn = document.getElementById('theme-toggle');
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+
+            function applyTheme(isDark) {
+                root.classList.toggle('dark', isDark);
+                iconSun.classList.toggle('hidden', isDark);
+                iconMoon.classList.toggle('hidden', !isDark);
+                try { localStorage.setItem('anuj-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+            }
+
+            try {
+                if (localStorage.getItem('anuj-theme') === 'dark') applyTheme(true);
+            } catch (e) {}
+
+            themeBtn.addEventListener('click', function () {
+                applyTheme(!root.classList.contains('dark'));
+                renderMiniSparkline();
+                renderGscSvgChart(currentMetric);
+            });
+
+            /* 3. Floating Accessibility Widget (Persisted in localStorage) */
+            const a11yBtn = document.getElementById('a11y-btn');
+            const a11yPopover = document.getElementById('a11y-popover');
+            const a11yClose = document.getElementById('a11y-close');
+            const chkLarge = document.getElementById('toggle-large-text');
+            const chkContrast = document.getElementById('toggle-high-contrast');
+            const chkMotion = document.getElementById('toggle-reduced-motion');
+
+            function setA11yPref(key, className, enabled) {
+                root.classList.toggle(className, enabled);
+                try { localStorage.setItem('anuj-' + key, enabled ? '1' : '0'); } catch (e) {}
+            }
+
+            try {
+                if (localStorage.getItem('anuj-large') === '1') { chkLarge.checked = true; root.classList.add('a11y-large-text'); }
+                if (localStorage.getItem('anuj-contrast') === '1') { chkContrast.checked = true; root.classList.add('a11y-high-contrast'); }
+                if (localStorage.getItem('anuj-motion') === '1') { chkMotion.checked = true; root.classList.add('a11y-reduced-motion'); }
+            } catch (e) {}
+
+            function toggleA11yPopover(forceState) {
+                const open = typeof forceState === 'boolean' ? forceState : a11yPopover.classList.contains('hidden');
+                a11yPopover.classList.toggle('hidden', !open);
+                a11yBtn.setAttribute('aria-expanded', String(open));
+            }
+            a11yBtn.addEventListener('click', function () { toggleA11yPopover(); });
+            a11yClose.addEventListener('click', function () { toggleA11yPopover(false); });
+            chkLarge.addEventListener('change', function () { setA11yPref('large', 'a11y-large-text', this.checked); });
+            chkContrast.addEventListener('change', function () { setA11yPref('contrast', 'a11y-high-contrast', this.checked); });
+            chkMotion.addEventListener('change', function () { setA11yPref('motion', 'a11y-reduced-motion', this.checked); });
+
+            /* 4. Exact 16-Month Verified GSC Monthly Dataset */
+            const gscMonths = [
+                { m: 'Jul 25', clicks: 328,  impressions: 16944, avgPos: 16.6, ctr: '1.94%' },
+                { m: 'Aug 25', clicks: 1505, impressions: 73241, avgPos: 20.3, ctr: '2.05%' },
+                { m: 'Sep 25', clicks: 1313, impressions: 61865, avgPos: 12.4, ctr: '2.12%' },
+                { m: 'Oct 25', clicks: 1506, impressions: 53086, avgPos: 8.0,  ctr: '2.84%' },
+                { m: 'Nov 25', clicks: 1173, impressions: 45190, avgPos: 8.6,  ctr: '2.60%' },
+                { m: 'Dec 25', clicks: 552,  impressions: 37279, avgPos: 10.5, ctr: '1.48%' },
+                { m: 'Jan 26', clicks: 479,  impressions: 38280, avgPos: 10.5, ctr: '1.25%' },
+                { m: 'Feb 26', clicks: 428,  impressions: 34811, avgPos: 9.1,  ctr: '1.23%' },
+                { m: 'Mar 26', clicks: 572,  impressions: 41257, avgPos: 7.9,  ctr: '1.39%' },
+                { m: 'Apr 26', clicks: 800,  impressions: 52434, avgPos: 7.2,  ctr: '1.53%' },
+                { m: 'May 26', clicks: 575,  impressions: 40629, avgPos: 8.1,  ctr: '1.42%' },
+                { m: 'Jun 26', clicks: 406,  impressions: 37298, avgPos: 7.5,  ctr: '1.09%' },
+                { m: 'Jul 26', clicks: 343,  impressions: 26802, avgPos: 9.6,  ctr: '1.28%' },
+                { m: 'Aug 26', clicks: 383,  impressions: 30982, avgPos: 14.3, ctr: '1.24%' },
+                { m: 'Sep 26', clicks: 524,  impressions: 35794, avgPos: 8.3,  ctr: '1.46%' },
+                { m: 'Oct 26', clicks: 664,  impressions: 36687, avgPos: 7.8,  ctr: '1.81%' },
+                { m: 'Nov 26', clicks: 309,  impressions: 39673, avgPos: 6.6,  ctr: '0.78%' }
+            ];
+
+            /* Mini Sparkline for Card 1 */
+            function renderMiniSparkline() {
+                const el = document.getElementById('mini-sparkline');
+                if (!el) return;
+                const isDark = root.classList.contains('dark');
+                const stroke = isDark ? '#2DD4BF' : '#168B84';
+                const fill = isDark ? 'rgba(45, 212, 191, 0.20)' : 'rgba(22, 139, 132, 0.14)';
+                const W = 600, H = 68, pad = 6;
+                const maxVal = 1600;
+                const pts = gscMonths.map(function (d, i) {
+                    const x = pad + (i / (gscMonths.length - 1)) * (W - pad * 2);
+                    const y = pad + (1 - d.clicks / maxVal) * (H - pad * 2);
+                    return [x.toFixed(1), y.toFixed(1)];
+                });
+                const line = pts.map(function (p, i) { return (i === 0 ? 'M' : 'L') + p[0] + ',' + p[1]; }).join(' ');
+                const area = line + ' L' + pts[pts.length - 1][0] + ',' + (H - pad) + ' L' + pts[0][0] + ',' + (H - pad) + ' Z';
+                el.innerHTML =
+                    '<defs><linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + fill + '"/><stop offset="100%" stop-color="rgba(22,139,132,0)"/></linearGradient></defs>' +
+                    '<path d="' + area + '" fill="url(#sparkGrad)"/>' +
+                    '<path d="' + line + '" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+            }
+
+            /* Interactive 16-Month SVG Chart inside Modal 1 */
+            let currentMetric = 'clicks';
+            const svgEl = document.getElementById('gsc-svg-chart');
+            const chartCaption = document.getElementById('chart-caption');
+            const chartHoverVal = document.getElementById('chart-hover-val');
+
+            function renderGscSvgChart(metric) {
+                currentMetric = metric;
+                if (!svgEl) return;
+
+                const isDark = root.classList.contains('dark');
+                const strokeColor = isDark ? '#2DD4BF' : '#168B84';
+                const fillStop = isDark ? 'rgba(45, 212, 191, 0.22)' : 'rgba(22, 139, 132, 0.16)';
+                const gridColor = isDark ? 'rgba(148, 163, 184, 0.15)' : 'rgba(20, 38, 61, 0.08)';
+                const textColor = isDark ? '#94A3B8' : '#64748B';
+
+                const W = 700, H = 205, padL = 46, padR = 16, padT = 18, padB = 28;
+                const plotW = W - padL - padR, plotH = H - padT - padB;
+                const values = gscMonths.map(function (d) { return d[metric]; });
+                const isInverted = metric === 'avgPos';
+                const maxVal = isInverted ? 24 : Math.max.apply(null, values) * 1.12;
+
+                function getX(i) { return padL + (i / (gscMonths.length - 1)) * plotW; }
+                function getY(v) {
+                    const ratio = v / maxVal;
+                    return isInverted ? padT + ratio * plotH : padT + (1 - ratio) * plotH;
+                }
+
+                const pts = gscMonths.map(function (d, i) { return { x: getX(i), y: getY(d[metric]), d: d }; });
+                const linePath = pts.map(function (p, i) { return (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+                const areaPath = linePath + ' L' + pts[pts.length - 1].x.toFixed(1) + ',' + (padT + plotH) + ' L' + pts[0].x.toFixed(1) + ',' + (padT + plotH) + ' Z';
+
+                const yTicks = isInverted ? [1, 8, 16, 24] : [0, Math.round(maxVal / 3), Math.round((maxVal * 2) / 3), Math.round(maxVal)];
+                const gridLines = yTicks.map(function (val) {
+                    const y = getY(val);
+                    const label = metric === 'impressions' ? (val >= 1000 ? Math.round(val / 1000) + 'K' : val) : val;
+                    return '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridColor + '" stroke-width="1"/>' +
+                           '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="' + textColor + '" font-size="10" font-family="Inter, sans-serif">' + label + '</text>';
+                }).join('');
+
+                const xLabels = pts.filter(function (_, i) { return i % 4 === 0 || i === pts.length - 1; }).map(function (p) {
+                    return '<text x="' + p.x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="' + textColor + '" font-size="10" font-family="Inter, sans-serif">' + p.d.m + '</text>';
+                }).join('');
+
+                const dots = pts.map(function (p, i) {
+                    return '<circle class="gsc-dot" data-idx="' + i + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="' + (isDark ? '#162234' : '#FFFFFF') + '" stroke="' + strokeColor + '" stroke-width="2" style="cursor:pointer;"/>';
+                }).join('');
+
+                svgEl.innerHTML =
+                    '<defs><linearGradient id="gscAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+                    '<stop offset="0%" stop-color="' + fillStop + '"/><stop offset="100%" stop-color="rgba(22,139,132,0)"/></linearGradient></defs>' +
+                    gridLines + '<path d="' + areaPath + '" fill="url(#gscAreaGrad)"/>' +
+                    '<path d="' + linePath + '" fill="none" stroke="' + strokeColor + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+                    xLabels + dots;
+
+                const captions = {
+                    clicks: 'Monthly organic clicks (Jul 2025 – Nov 2026). Hover or tap points to inspect.',
+                    impressions: 'Monthly search impressions (Jul 2025 – Nov 2026). Hover or tap points to inspect.',
+                    avgPos: 'Monthly avg. position (inverted axis: closer to 1 is higher). Hover or tap points.'
+                };
+                chartCaption.textContent = captions[metric];
+                chartHoverVal.textContent = '';
+
+                svgEl.querySelectorAll('.gsc-dot').forEach(function (dot) {
+                    function showVal() {
+                        const item = gscMonths[Number(dot.getAttribute('data-idx'))];
+                        const valText = metric === 'avgPos'
+                            ? 'Avg. Pos ' + item.avgPos + ' (CTR ' + item.ctr + ')'
+                            : item[metric].toLocaleString() + ' ' + metric + ' (CTR ' + item.ctr + ')';
+                        chartHoverVal.textContent = item.m + ': ' + valText;
+                    }
+                    dot.addEventListener('mouseenter', showVal);
+                    dot.addEventListener('click', showVal);
+                });
+            }
+
+            document.querySelectorAll('.chart-pill').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const metric = btn.getAttribute('data-chart-metric');
+                    document.querySelectorAll('.chart-pill').forEach(function (b) {
+                        const active = b === btn;
+                        b.classList.toggle('bg-accent', active);
+                        b.classList.toggle('text-white', active);
+                        b.classList.toggle('text-muted', !active);
+                    });
+                    renderGscSvgChart(metric);
+                });
+            });
+
+            renderMiniSparkline();
+            renderGscSvgChart('clicks');
+
+            /* 5. Case Study Modals */
+            const modals = document.querySelectorAll('.modal');
+            function closeAllModals() {
+                modals.forEach(function (m) { m.classList.remove('is-open'); });
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const modal = document.getElementById(btn.getAttribute('data-open-modal'));
+                    if (modal) {
+                        modal.classList.add('is-open');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+                btn.addEventListener('click', closeAllModals);
+            });
+            modals.forEach(function (m) {
+                m.addEventListener('click', function (e) { if (e.target === m) closeAllModals(); });
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { closeAllModals(); toggleA11yPopover(false); }
+            });
+
+            /* Modal 2 Tab Switcher */
+            document.querySelectorAll('.modal-tab-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const target = btn.getAttribute('data-modal-tab');
+                    document.querySelectorAll('.modal-tab-btn').forEach(function (b) {
+                        const active = b === btn;
+                        b.setAttribute('aria-selected', String(active));
+                        b.classList.toggle('bg-accent', active);
+                        b.classList.toggle('text-white', active);
+                        b.classList.toggle('text-muted', !active);
+                    });
+                    document.getElementById('tab-panel-queries').classList.toggle('hidden', target !== 'tab-panel-queries');
+                    document.getElementById('tab-panel-pages').classList.toggle('hidden', target !== 'tab-panel-pages');
+                });
+            });
+
+            /* 6. Copy Text Helper (iFrame-safe execCommand) */
+            function copyToClipboard(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+
+            const copyBtn = document.getElementById('copy-email-btn');
+            const copyLabel = document.getElementById('copy-email-label');
+            if (copyBtn && copyLabel) {
+                copyBtn.addEventListener('click', function () {
+                    copyToClipboard('anujsoniconnect@gmail.com');
+                    copyLabel.textContent = 'Copied \u2713';
+                    setTimeout(function () { copyLabel.textContent = 'Copy Email'; }, 1800);
+                });
+            }
+
+            /* 6B. Interactive Mini-Chat Engine (Instant Replies + Form Handoff) */
+            const chatMessages = document.getElementById('chat-messages');
+            const miniChatForm = document.getElementById('mini-chat-form');
+            const miniChatInput = document.getElementById('mini-chat-input');
+
+            function escapeHtml(str) {
+                return str.replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            }
+
+            function appendChatBubble(htmlContent, isUser) {
+                if (!chatMessages) return null;
+                const div = document.createElement('div');
+                div.className = isUser
+                    ? 'ml-auto px-4 py-2.5 rounded-2xl rounded-tr-sm bg-[#168B84] text-white w-fit max-w-[85%]'
+                    : 'px-4 py-3 rounded-2xl rounded-tl-sm bg-[#1E2E45] text-white/95 max-w-[90%]';
+                div.innerHTML = htmlContent;
+                chatMessages.appendChild(div);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                return div;
+            }
+
+            function getAutoReply(rawText) {
+                const q = rawText.toLowerCase();
+                if (/(full.?time|job|hire|hiring|role|position|recruit|career|resume|cv)/.test(q)) {
+                    return 'Yes! I\'m open to full-time <strong>SEO Specialist</strong>, <strong>Content SEO</strong>, <strong>On-Page SEO</strong>, and <strong>WordPress SEO</strong> roles. You can <a href="mailto:anujsoniconnect@gmail.com?subject=Full-Time%20SEO%20Opportunity" class="underline text-[#CBEAE7]">email me directly</a> or connect on <a href="https://www.linkedin.com/in/anuj-sonii/" target="_blank" rel="noopener noreferrer" class="underline text-[#CBEAE7]">LinkedIn</a>.';
+                }
+                if (/(freelance|client|service|project|audit|price|cost|wordpress|help|work with)/.test(q)) {
+                    return 'I\'m available for freelance SEO projects—including keyword research &amp; content strategy, on-page SEO, Google Search Console audits, and WordPress theme design &amp; speed optimization. <a href="mailto:anujsoniconnect@gmail.com?subject=Freelance%20SEO%20Project%20Inquiry" class="underline text-[#CBEAE7]">Email me your website URL</a> or drop details in the form below.';
+                }
+                if (/(starscraze|result|data|gsc|traffic|impression|click|rank|case study|project|experience)/.test(q)) {
+                    return 'I designed and managed <strong>StarsCraze.com</strong> independently on WordPress. Over 16 months (Jul 2025 – Nov 2026), it recorded <strong>702K search impressions</strong> and <strong>11.9K organic clicks</strong> in Google Search Console (1.7% avg. CTR, 10.5 avg. position), with top queries ranking between <strong>1.39 and 4.06</strong>.';
+                }
+                if (/(tool|skill|stack|tech|computer science|html|css|js|eeat|backlink|da|authority)/.test(q)) {
+                    return 'I have a Computer Science background and work daily with <strong>Google Search Console, WordPress, Google Trends, PageSpeed Insights, Lighthouse, Canva</strong>, and basic <strong>HTML/CSS/JS</strong>. My core focus is Content SEO, On-Page SEO, and WordPress optimization.';
+                }
+                if (/(email|contact|mail|reach|call|linkedin|hi|hello|hey|namaste)/.test(q)) {
+                    return 'Hey! The fastest way to reach me is <a href="mailto:anujsoniconnect@gmail.com?subject=Hello%20Anuj" class="underline text-[#CBEAE7]">anujsoniconnect@gmail.com</a> (click to open your email app) or on <a href="https://www.linkedin.com/in/anuj-sonii/" target="_blank" rel="noopener noreferrer" class="underline text-[#CBEAE7]">LinkedIn</a>. I usually reply within a day.';
+                }
+                return 'Thanks for reaching out! To reply properly to that, send it straight to <a href="mailto:anujsoniconnect@gmail.com?subject=Portfolio%20Message&body=' + encodeURIComponent(rawText) + '" class="underline text-[#CBEAE7]">anujsoniconnect@gmail.com</a> or <button type="button" data-prefill-msg="' + escapeHtml(rawText) + '" class="underline text-[#2DD4BF] font-semibold">move this into the form below &darr;</button>.';
+            }
+
+            function handleChatQuery(text) {
+                const clean = text.trim();
+                if (!clean) return;
+                appendChatBubble(escapeHtml(clean), true);
+
+                const typingBubble = appendChatBubble('<span class="text-[#94A3B8] italic">Anuj is typing&hellip;</span>', false);
+                setTimeout(function () {
+                    if (typingBubble) typingBubble.remove();
+                    const replyEl = appendChatBubble(getAutoReply(clean), false);
+                    if (replyEl) {
+                        const prefillBtn = replyEl.querySelector('[data-prefill-msg]');
+                        if (prefillBtn) {
+                            prefillBtn.addEventListener('click', function () {
+                                const msgField = document.getElementById('sender-message');
+                                if (msgField) {
+                                    msgField.value = prefillBtn.getAttribute('data-prefill-msg');
+                                    msgField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                    msgField.focus();
+                                }
+                            });
+                        }
+                    }
+                }, 360);
+            }
+
+            if (miniChatForm && miniChatInput) {
+                miniChatForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const val = miniChatInput.value;
+                    miniChatInput.value = '';
+                    handleChatQuery(val);
+                });
+            }
+
+            document.querySelectorAll('[data-quick-ask]').forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    handleChatQuery(chip.getAttribute('data-quick-ask'));
+                });
+            });
+
+            /* 7. Contact Form Role Pills + Optional Web3Forms / Direct Mailto Fallback */
+            // Optional: Paste your free Web3Forms access key (from web3forms.com) here to receive form messages silently in Gmail without opening an email app.
+            const WEB3FORMS_ACCESS_KEY = '';
+
+            let selectedRole = 'Full-Time SEO Role';
+            document.querySelectorAll('.role-pill').forEach(function (pill) {
+                pill.addEventListener('click', function () {
+                    selectedRole = pill.getAttribute('data-role-pill');
+                    document.querySelectorAll('.role-pill').forEach(function (p) {
+                        const active = p === pill;
+                        if (active) {
+                            p.style.backgroundColor = '#CBEAE7';
+                            p.style.color = '#14263D';
+                            p.classList.remove('border', 'text-[#94A3B8]');
+                        } else {
+                            p.style.backgroundColor = 'transparent';
+                            p.style.color = '#94A3B8';
+                            p.classList.add('border', 'text-[#94A3B8]');
+                        }
+                    });
+                });
+            });
+
+            const contactForm = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+            if (contactForm && formStatus) {
+                contactForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    const name = document.getElementById('sender-name').value.trim();
+                    const email = document.getElementById('sender-email').value.trim();
+                    const message = document.getElementById('sender-message').value.trim();
+
+                    if (!name || !email || !message) {
+                        formStatus.textContent = 'Please fill in your name, email, and message.';
+                        return;
+                    }
+
+                    const fullBody = 'Inquiry Type: ' + selectedRole + '\nName: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message;
+
+                    // If Web3Forms Access Key is configured, send directly to inbox in the background
+                    if (WEB3FORMS_ACCESS_KEY) {
+                        formStatus.textContent = 'Sending your message...';
+                        try {
+                            const res = await fetch('https://api.web3forms.com/submit', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                                body: JSON.stringify({
+                                    access_key: WEB3FORMS_ACCESS_KEY,
+                                    subject: '[' + selectedRole + '] Portfolio Inquiry from ' + name,
+                                    name: name,
+                                    email: email,
+                                    message: fullBody
+                                })
+                            });
+                            const data = await res.json();
+                            if (data.success) {
+                                formStatus.textContent = 'Message sent! Anuj will reply to ' + email + ' soon.';
+                                contactForm.reset();
+                                return;
+                            }
+                        } catch (err) {
+                            // Fall through to mailto fallback if network request fails
+                        }
+                    }
+
+                    // Default zero-setup behavior: open visitor's email app pre-addressed to Anuj
+                    const subject = encodeURIComponent('[' + selectedRole + '] Inquiry from ' + name);
+                    const body = encodeURIComponent(fullBody);
+
+                    formStatus.innerHTML = 'Opening your email app&hellip; <button type="button" id="copy-msg-fallback" class="underline text-[#CBEAE7] ml-1">Copy message instead</button>';
+                    const fallbackBtn = document.getElementById('copy-msg-fallback');
+                    if (fallbackBtn) {
+                        fallbackBtn.addEventListener('click', function () {
+                            copyToClipboard(fullBody);
+                            fallbackBtn.textContent = 'Message copied \u2713';
+                        });
+                    }
+                    window.location.href = 'mailto:anujsoniconnect@gmail.com?subject=' + subject + '&body=' + body;
+                });
+            }
+
+            /* 8. GPU-Accelerated Scroll Reveals (Sections + Staggered Chat Bubbles) */
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                document.querySelectorAll('.reveal, .chat-bubble').forEach(function (el) {
+                    observer.observe(el);
+                });
+            } else {
+                document.querySelectorAll('.reveal, .chat-bubble').forEach(function (el) {
+                    el.classList.add('is-visible');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
